@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TDI Arms CAMEL - Dual Riser Mount System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            tdi: {
+              red: '#E63946',
+              dark: '#1A1A1A',
+              darker: '#111111',
+              carbon: '#0D0D0D',
+              steel: '#2A2A2A',
+              gunmetal: '#3A3A3A',
+              silver: '#C0C0C0',
+              light: '#E8E8E8',
+              accent: '#E63946',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Heebo', 'sans-serif'],
+            display: ['Inter', 'Heebo', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    [dir="rtl"] { font-family: 'Heebo', 'Inter', sans-serif; }
+    [dir="ltr"] { font-family: 'Inter', 'Heebo', sans-serif; }
+
+    /* Smooth scroll */
+    html { scroll-behavior: smooth; }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity: 0; transform: translateX(-60px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal-left.active { opacity: 1; transform: translateX(0); }
+    .reveal-right { opacity: 0; transform: translateX(60px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+    .reveal-right.active { opacity: 1; transform: translateX(0); }
+
+    /* Stagger children */
+    .stagger > * { opacity: 0; transform: translateY(30px); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+    .stagger.active > *:nth-child(1) { transition-delay: 0.05s; }
+    .stagger.active > *:nth-child(2) { transition-delay: 0.15s; }
+    .stagger.active > *:nth-child(3) { transition-delay: 0.25s; }
+    .stagger.active > *:nth-child(4) { transition-delay: 0.35s; }
+    .stagger.active > *:nth-child(5) { transition-delay: 0.45s; }
+    .stagger.active > *:nth-child(6) { transition-delay: 0.55s; }
+    .stagger.active > * { opacity: 1; transform: translateY(0); }
+
+    /* CTA pulse */
+    @keyframes cta-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.4); }
+      50% { box-shadow: 0 0 0 12px rgba(230, 57, 70, 0); }
+    }
+    .cta-pulse { animation: cta-pulse 2s infinite; }
+
+    /* Glow line */
+    @keyframes glow-line {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .glow-line::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(230,57,70,0.3), transparent);
+      animation: glow-line 3s infinite;
+    }
+
+    /* Image hover zoom */
+    .img-zoom { transition: transform 0.5s ease; }
+    .img-zoom:hover { transform: scale(1.05); }
+
+    /* Navbar glass */
+    .nav-glass {
+      background: rgba(13, 13, 13, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    /* FAQ accordion */
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease; }
+    .faq-answer.open { max-height: 400px; padding-top: 1rem; }
+
+    /* Counter animation */
+    .counter-value { font-variant-numeric: tabular-nums; }
+
+    /* Hero gradient mesh */
+    .hero-mesh {
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(230,57,70,0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(230,57,70,0.05) 0%, transparent 50%),
+        linear-gradient(180deg, #0D0D0D 0%, #111111 100%);
+    }
+
+    /* Thumbnail active state */
+    .thumb-active { border-color: #E63946 !important; opacity: 1 !important; }
+
+    /* Spec card hover */
+    .spec-card {
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .spec-card:hover {
+      border-color: rgba(230,57,70,0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(230,57,70,0.1);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0D0D0D; }
+    ::-webkit-scrollbar-thumb { background: #3A3A3A; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #E63946; }
+
+    /* Lang toggle */
+    .lang-btn { transition: all 0.3s ease; }
+    .lang-btn.active-lang { background: #E63946; color: white; }
+
+    /* Mobile sticky bar */
+    .mobile-bar { transform: translateY(100%); transition: transform 0.3s ease; }
+    .mobile-bar.visible { transform: translateY(0); }
+  </style>
+</head>
+<body class="bg-tdi-carbon text-white overflow-x-hidden">
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="nav-glass fixed top-0 left-0 right-0 z-50 border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <div class="flex items-center gap-3">
+        <div class="text-2xl font-black tracking-tight">
+          <span class="text-tdi-red">TDI</span><span class="text-white/90">ARMS</span>
+        </div>
+      </div>
+
+      <!-- Nav Links (desktop) -->
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium text-white/60">
+        <a href="#features" class="hover:text-white transition" data-he="תכונות" data-en="Features">תכונות</a>
+        <a href="#specs" class="hover:text-white transition" data-he="מפרט" data-en="Specs">מפרט</a>
+        <a href="#gallery" class="hover:text-white transition" data-he="גלריה" data-en="Gallery">גלריה</a>
+        <a href="#faq" class="hover:text-white transition" data-he="שאלות נפוצות" data-en="FAQ">שאלות נפוצות</a>
+      </div>
+
+      <!-- Right side -->
+      <div class="flex items-center gap-3">
+        <!-- Language Toggle -->
+        <div class="flex items-center bg-white/5 rounded-full p-0.5 border border-white/10">
+          <button onclick="setLang('he')" class="lang-btn active-lang px-3 py-1 rounded-full text-xs font-semibold" id="btn-he">HE</button>
+          <button onclick="setLang('en')" class="lang-btn px-3 py-1 rounded-full text-xs font-semibold text-white/50" id="btn-en">EN</button>
+        </div>
+        <!-- CTA -->
+        <a href="https://tdiarms.co.il/product/camel/" target="_blank"
+           class="hidden sm:flex items-center gap-2 bg-tdi-red hover:bg-red-600 text-white px-5 py-2 rounded-full text-sm font-bold transition cta-pulse">
+          <span data-he="קנה עכשיו" data-en="Buy Now">קנה עכשיו</span>
+          <span>&#8362;799</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero-mesh min-h-screen pt-20 flex items-center relative overflow-hidden">
+    <!-- Subtle grid overlay -->
+    <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2240%22><rect width=%2240%22 height=%2240%22 fill=%22none%22 stroke=%22white%22 stroke-width=%220.5%22/></svg>');"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-0">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+        <!-- Image Side -->
+        <div class="reveal-left order-2 lg:order-1">
+          <div class="relative">
+            <!-- Main Image -->
+            <div class="bg-tdi-steel/20 rounded-3xl p-8 lg:p-12 border border-white/5 relative overflow-hidden">
+              <div class="absolute top-4 left-4 w-20 h-20 border border-tdi-red/20 rounded-full"></div>
+              <div class="absolute bottom-4 right-4 w-12 h-12 border border-tdi-red/10 rounded-full"></div>
+              <img id="hero-main-img" src="images/camel-side.png" alt="TDI Arms CAMEL" class="w-full h-auto max-h-[400px] object-contain mx-auto drop-shadow-2xl transition-all duration-500">
+            </div>
+            <!-- Thumbnails -->
+            <div class="flex gap-3 mt-4 justify-center">
+              <button onclick="changeHeroImage('images/camel-side.png', this)" class="thumb-active w-16 h-16 lg:w-20 lg:h-20 rounded-xl border-2 border-white/10 overflow-hidden bg-tdi-steel/30 p-1 opacity-60 hover:opacity-100 transition">
+                <img src="images/camel-side.png" alt="Side view" class="w-full h-full object-contain">
+              </button>
+              <button onclick="changeHeroImage('images/camel-front.png', this)" class="w-16 h-16 lg:w-20 lg:h-20 rounded-xl border-2 border-white/10 overflow-hidden bg-tdi-steel/30 p-1 opacity-60 hover:opacity-100 transition">
+                <img src="images/camel-front.png" alt="Front view" class="w-full h-full object-contain">
+              </button>
+              <button onclick="changeHeroImage('images/camel-top.png', this)" class="w-16 h-16 lg:w-20 lg:h-20 rounded-xl border-2 border-white/10 overflow-hidden bg-tdi-steel/30 p-1 opacity-60 hover:opacity-100 transition">
+                <img src="images/camel-top.png" alt="Top view" class="w-full h-full object-contain">
+              </button>
+              <button onclick="changeHeroImage('images/camel-dimensions.png', this)" class="w-16 h-16 lg:w-20 lg:h-20 rounded-xl border-2 border-white/10 overflow-hidden bg-tdi-steel/30 p-1 opacity-60 hover:opacity-100 transition">
+                <img src="images/camel-dimensions.png" alt="Dimensions" class="w-full h-full object-contain">
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text Side -->
+        <div class="reveal-right order-1 lg:order-2 text-right" dir="auto">
+          <!-- Badge -->
+          <div class="inline-flex items-center gap-2 bg-tdi-red/10 border border-tdi-red/20 rounded-full px-4 py-1.5 mb-6">
+            <div class="w-2 h-2 bg-tdi-red rounded-full animate-pulse"></div>
+            <span class="text-tdi-red text-xs font-bold tracking-wider uppercase" data-he="במלאי - משלוח מהיר" data-en="In Stock - Fast Shipping">במלאי - משלוח מהיר</span>
+          </div>
+
+          <!-- Title -->
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-6">
+            <span class="text-tdi-red">CAMEL</span><br>
+            <span class="text-white" data-he="מערכת הגבהה כפולה" data-en="Dual Riser Mount">מערכת הגבהה כפולה</span><br>
+            <span class="text-white/50 text-2xl sm:text-3xl lg:text-4xl font-medium" data-he="למסילות פיקטיני" data-en="For Picatinny Rails">למסילות פיקטיני</span>
+          </h1>
+
+          <!-- Description -->
+          <p class="text-white/60 text-lg leading-relaxed mb-8 max-w-lg" data-he="מערכת הגבהה מקצועית שמאפשרת ירי heads-up עם תנוחה זקופה וקו ראייה נקי. פתרון מושלם לשימוש בו-זמני בכוונות השלכה, לייזרים ואביזרים טקטיים." data-en="Professional riser mount system enabling heads-up shooting with upright posture and clear line of sight. The perfect solution for simultaneous use of red dot sights, lasers, and tactical accessories.">מערכת הגבהה מקצועית שמאפשרת ירי heads-up עם תנוחה זקופה וקו ראייה נקי. פתרון מושלם לשימוש בו-זמני בכוונות השלכה, לייזרים ואביזרים טקטיים.</p>
+
+          <!-- Price -->
+          <div class="flex items-baseline gap-3 mb-8">
+            <span class="text-4xl font-black text-white">&#8362;799</span>
+            <span class="text-white/40 text-sm" data-he="כולל מע״מ" data-en="VAT included">כולל מע״מ</span>
+          </div>
+
+          <!-- Trust badges -->
+          <div class="flex flex-wrap gap-4 mb-8">
+            <div class="flex items-center gap-2 bg-white/5 rounded-xl px-4 py-2.5 border border-white/5">
+              <svg class="w-5 h-5 text-tdi-red shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+              <span class="text-sm text-white/70" data-he="אלומיניום תעופתי" data-en="Aircraft Aluminum">אלומיניום תעופתי</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white/5 rounded-xl px-4 py-2.5 border border-white/5">
+              <svg class="w-5 h-5 text-tdi-red shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+              <span class="text-sm text-white/70" data-he="משלוח חינם מ-500&#8362;" data-en="Free shipping 500&#8362;+">משלוח חינם מ-500&#8362;</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white/5 rounded-xl px-4 py-2.5 border border-white/5">
+              <svg class="w-5 h-5 text-tdi-red shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              <span class="text-sm text-white/70" data-he="תוצרת ישראלית" data-en="Made in Israel">תוצרת ישראלית</span>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <a href="https://tdiarms.co.il/product/camel/" target="_blank"
+             class="inline-flex items-center gap-3 bg-tdi-red hover:bg-red-600 text-white px-8 py-4 rounded-full text-lg font-bold transition cta-pulse group">
+            <span data-he="הזמן עכשיו באתר TDI Arms" data-en="Order Now at TDI Arms">הזמן עכשיו באתר TDI Arms</span>
+            <svg class="w-5 h-5 group-hover:translate-x-1 transition rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATS BAR ========== -->
+  <section class="bg-tdi-dark border-y border-white/5 py-8 relative overflow-hidden glow-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div class="reveal">
+          <div class="text-3xl font-black text-white counter-value" data-target="19.5">0</div>
+          <div class="text-white/40 text-sm mt-1" data-he="ס״מ אורך כולל" data-en="cm Total Length">ס״מ אורך כולל</div>
+        </div>
+        <div class="reveal">
+          <div class="text-3xl font-black text-white counter-value" data-target="4">0</div>
+          <div class="text-white/40 text-sm mt-1" data-he="ס״מ גובה" data-en="cm Height">ס״מ גובה</div>
+        </div>
+        <div class="reveal">
+          <div class="text-3xl font-black text-tdi-red counter-value" data-target="2">0</div>
+          <div class="text-white/40 text-sm mt-1" data-he="מסילות פיקטיני" data-en="Picatinny Rails">מסילות פיקטיני</div>
+        </div>
+        <div class="reveal">
+          <div class="text-3xl font-black text-white" data-he="תעופתי" data-en="Aircraft">תעופתי</div>
+          <div class="text-white/40 text-sm mt-1" data-he="אלומיניום" data-en="Aluminum">אלומיניום</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURES ========== -->
+  <section id="features" class="py-24 bg-tdi-carbon">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <span class="text-tdi-red text-sm font-bold tracking-widest uppercase" data-he="למה CAMEL?" data-en="Why CAMEL?">למה CAMEL?</span>
+        <h2 class="text-3xl sm:text-4xl font-black mt-4" data-he="טכנולוגיה שמשנה את הירי" data-en="Technology That Changes the Game">טכנולוגיה שמשנה את הירי</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 stagger">
+        <!-- Feature 1 -->
+        <div class="spec-card bg-tdi-steel/20 rounded-2xl p-6">
+          <div class="w-12 h-12 bg-tdi-red/10 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-tdi-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2" data-he="ירי Heads-Up" data-en="Heads-Up Shooting">ירי Heads-Up</h3>
+          <p class="text-white/50 text-sm leading-relaxed" data-he="תנוחת ירי זקופה עם קו ראייה נקי, גם עם קסדה וציוד הקפי מלא." data-en="Upright shooting posture with clear line of sight, even with helmet and full peripheral gear.">תנוחת ירי זקופה עם קו ראייה נקי, גם עם קסדה וציוד הקפי מלא.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="spec-card bg-tdi-steel/20 rounded-2xl p-6">
+          <div class="w-12 h-12 bg-tdi-red/10 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-tdi-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2" data-he="שתי מסילות נפרדות" data-en="Two Separate Rails">שתי מסילות נפרדות</h3>
+          <p class="text-white/50 text-sm leading-relaxed" data-he="מסילה קדמית 6.5 ס״מ ומסילה אחורית 9.5 ס״מ לגמישות מקסימלית בהתקנת אביזרים." data-en="Front rail 6.5cm and rear rail 9.5cm for maximum flexibility in accessory mounting.">מסילה קדמית 6.5 ס״מ ומסילה אחורית 9.5 ס״מ לגמישות מקסימלית בהתקנת אביזרים.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="spec-card bg-tdi-steel/20 rounded-2xl p-6">
+          <div class="w-12 h-12 bg-tdi-red/10 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-tdi-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2" data-he="שימוש בו-זמני" data-en="Simultaneous Use">שימוש בו-זמני</h3>
+          <p class="text-white/50 text-sm leading-relaxed" data-he="כוונות השלכה, לייזרים, פנסים ותרמיות - הכל מותקן ועובד במקביל." data-en="Red dot sights, lasers, flashlights, and thermal devices - all mounted and working simultaneously.">כוונות השלכה, לייזרים, פנסים ותרמיות - הכל מותקן ועובד במקביל.</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="spec-card bg-tdi-steel/20 rounded-2xl p-6">
+          <div class="w-12 h-12 bg-tdi-red/10 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-tdi-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2" data-he="אלומיניום תעופתי" data-en="Aircraft Aluminum">אלומיניום תעופתי</h3>
+          <p class="text-white/50 text-sm leading-relaxed" data-he="עשוי מאלומיניום תעופתי חזק וקל - עמידות מקסימלית עם משקל מינימלי." data-en="Made from strong, lightweight aircraft aluminum - maximum durability with minimal weight.">עשוי מאלומיניום תעופתי חזק וקל - עמידות מקסימלית עם משקל מינימלי.</p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="spec-card bg-tdi-steel/20 rounded-2xl p-6">
+          <div class="w-12 h-12 bg-tdi-red/10 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-tdi-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2" data-he="חוסך מקום במסילה" data-en="Rail Space Saver">חוסך מקום במסילה</h3>
+          <p class="text-white/50 text-sm leading-relaxed" data-he="מפנה מקום במסילה הקדמית - פתרון מושלם לנשקים קצרים עם שטח עבודה מוגבל." data-en="Frees up front rail space - perfect solution for short weapons with limited work surface.">מפנה מקום במסילה הקדמית - פתרון מושלם לנשקים קצרים עם שטח עבודה מוגבל.</p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="spec-card bg-tdi-steel/20 rounded-2xl p-6">
+          <div class="w-12 h-12 bg-tdi-red/10 rounded-xl flex items-center justify-center mb-4">
+            <svg class="w-6 h-6 text-tdi-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2" data-he="תוצרת ישראלית" data-en="Made in Israel">תוצרת ישראלית</h3>
+          <p class="text-white/50 text-sm leading-relaxed" data-he="מיוצר בישראל על ידי TDI Arms - מומחיות של שנים בציוד טקטי מקצועי." data-en="Manufactured in Israel by TDI Arms - years of expertise in professional tactical equipment.">מיוצר בישראל על ידי TDI Arms - מומחיות של שנים בציוד טקטי מקצועי.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SPECS ========== -->
+  <section id="specs" class="py-24 bg-tdi-darker">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="reveal-left">
+          <img src="images/camel-dimensions.png" alt="CAMEL Dimensions" class="w-full max-w-md mx-auto">
+        </div>
+        <div class="reveal-right">
+          <span class="text-tdi-red text-sm font-bold tracking-widest uppercase" data-he="מפרט טכני" data-en="Technical Specs">מפרט טכני</span>
+          <h2 class="text-3xl sm:text-4xl font-black mt-4 mb-8" data-he="בנוי לדיוק" data-en="Built for Precision">בנוי לדיוק</h2>
+
+          <div class="space-y-4">
+            <div class="flex items-center justify-between bg-white/5 rounded-xl px-5 py-4 border border-white/5">
+              <span class="text-white/60" data-he="אורך כולל" data-en="Total Length">אורך כולל</span>
+              <span class="font-bold">19.5 cm</span>
+            </div>
+            <div class="flex items-center justify-between bg-white/5 rounded-xl px-5 py-4 border border-white/5">
+              <span class="text-white/60" data-he="אורך מסילה קדמית" data-en="Front Rail Length">אורך מסילה קדמית</span>
+              <span class="font-bold">6.5 cm</span>
+            </div>
+            <div class="flex items-center justify-between bg-white/5 rounded-xl px-5 py-4 border border-white/5">
+              <span class="text-white/60" data-he="אורך מסילה אחורית" data-en="Rear Rail Length">אורך מסילה אחורית</span>
+              <span class="font-bold">9.5 cm</span>
+            </div>
+            <div class="flex items-center justify-between bg-white/5 rounded-xl px-5 py-4 border border-white/5">
+              <span class="text-white/60" data-he="גובה" data-en="Height">גובה</span>
+              <span class="font-bold">4 cm</span>
+            </div>
+            <div class="flex items-center justify-between bg-white/5 rounded-xl px-5 py-4 border border-white/5">
+              <span class="text-white/60" data-he="חומר" data-en="Material">חומר</span>
+              <span class="font-bold" data-he="אלומיניום תעופתי" data-en="Aircraft Aluminum">אלומיניום תעופתי</span>
+            </div>
+            <div class="flex items-center justify-between bg-white/5 rounded-xl px-5 py-4 border border-white/5">
+              <span class="text-white/60" data-he="תקן מסילה" data-en="Rail Standard">תקן מסילה</span>
+              <span class="font-bold">Picatinny (MIL-STD-1913)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WHAT'S IN THE BOX ========== -->
+  <section class="py-24 bg-tdi-carbon">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="reveal-right order-2 lg:order-1">
+          <span class="text-tdi-red text-sm font-bold tracking-widest uppercase" data-he="מה בקופסה" data-en="What's in the Box">מה בקופסה</span>
+          <h2 class="text-3xl sm:text-4xl font-black mt-4 mb-8" data-he="כל מה שצריך" data-en="Everything You Need">כל מה שצריך</h2>
+
+          <div class="space-y-4 stagger">
+            <div class="flex items-center gap-4 bg-white/5 rounded-xl px-5 py-4 border border-white/5">
+              <div class="w-8 h-8 bg-tdi-red/20 rounded-lg flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-tdi-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <span class="font-medium" data-he="מערכת הגבהה כפולה CAMEL" data-en="CAMEL Dual Riser Mount System">מערכת הגבהה כפולה CAMEL</span>
+            </div>
+            <div class="flex items-center gap-4 bg-white/5 rounded-xl px-5 py-4 border border-white/5">
+              <div class="w-8 h-8 bg-tdi-red/20 rounded-lg flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-tdi-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <span class="font-medium" data-he="ברגי הרכבה" data-en="Mounting Screws">ברגי הרכבה</span>
+            </div>
+            <div class="flex items-center gap-4 bg-white/5 rounded-xl px-5 py-4 border border-white/5">
+              <div class="w-8 h-8 bg-tdi-red/20 rounded-lg flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-tdi-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <span class="font-medium" data-he="מפתח אלן להרכבה" data-en="Allen Key for Assembly">מפתח אלן להרכבה</span>
+            </div>
+            <div class="flex items-center gap-4 bg-white/5 rounded-xl px-5 py-4 border border-white/5">
+              <div class="w-8 h-8 bg-tdi-red/20 rounded-lg flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-tdi-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <span class="font-medium" data-he="הוראות התקנה" data-en="Installation Instructions">הוראות התקנה</span>
+            </div>
+          </div>
+        </div>
+        <div class="reveal-left order-1 lg:order-2">
+          <div class="bg-tdi-steel/20 rounded-3xl p-12 border border-white/5">
+            <img src="images/camel-front.png" alt="CAMEL Front" class="w-full max-h-[350px] object-contain mx-auto">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== GALLERY ========== -->
+  <section id="gallery" class="py-24 bg-tdi-darker">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <span class="text-tdi-red text-sm font-bold tracking-widest uppercase" data-he="גלריה" data-en="Gallery">גלריה</span>
+        <h2 class="text-3xl sm:text-4xl font-black mt-4" data-he="מכל הזוויות" data-en="Every Angle">מכל הזוויות</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 stagger">
+        <div class="bg-tdi-steel/20 rounded-2xl p-8 border border-white/5 overflow-hidden group cursor-pointer" onclick="openLightbox(0)">
+          <img src="images/camel-side.png" alt="CAMEL Side View" class="w-full h-64 object-contain img-zoom">
+          <p class="text-center text-white/40 text-sm mt-4" data-he="מבט צד" data-en="Side View">מבט צד</p>
+        </div>
+        <div class="bg-tdi-steel/20 rounded-2xl p-8 border border-white/5 overflow-hidden group cursor-pointer" onclick="openLightbox(1)">
+          <img src="images/camel-front.png" alt="CAMEL Front View" class="w-full h-64 object-contain img-zoom">
+          <p class="text-center text-white/40 text-sm mt-4" data-he="מבט קדמי" data-en="Front View">מבט קדמי</p>
+        </div>
+        <div class="bg-tdi-steel/20 rounded-2xl p-8 border border-white/5 overflow-hidden group cursor-pointer" onclick="openLightbox(2)">
+          <img src="images/camel-top.png" alt="CAMEL Top View" class="w-full h-64 object-contain img-zoom">
+          <p class="text-center text-white/40 text-sm mt-4" data-he="מבט עליון" data-en="Top View">מבט עליון</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-[60] bg-black/95 hidden items-center justify-center cursor-pointer" onclick="closeLightbox()">
+    <button class="absolute top-6 right-6 text-white/60 hover:text-white text-3xl z-10">&times;</button>
+    <img id="lightbox-img" src="" alt="Full size" class="max-w-[90vw] max-h-[85vh] object-contain">
+    <button class="absolute left-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white text-4xl" onclick="event.stopPropagation(); navigateLightbox(-1)">&#8249;</button>
+    <button class="absolute right-4 top-1/2 -translate-y-1/2 text-white/40 hover:text-white text-4xl" onclick="event.stopPropagation(); navigateLightbox(1)">&#8250;</button>
+  </div>
+
+  <!-- ========== EMAIL CAPTURE ========== -->
+  <section class="py-24 bg-tdi-carbon">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="bg-gradient-to-br from-tdi-red/10 to-tdi-steel/20 rounded-3xl p-12 border border-tdi-red/20 reveal">
+        <div class="w-16 h-16 bg-tdi-red/20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+          <svg class="w-8 h-8 text-tdi-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black mb-3" data-he="הישאר מעודכן" data-en="Stay Updated">הישאר מעודכן</h2>
+        <p class="text-white/50 mb-8" data-he="הצטרף לרשימת ה-VIP של TDI Arms וקבל עדכונים על מוצרים חדשים ומבצעים" data-en="Join the TDI Arms VIP list and get updates on new products and deals">הצטרף לרשימת ה-VIP של TDI Arms וקבל עדכונים על מוצרים חדשים ומבצעים</p>
+        <form id="email-form" onsubmit="handleEmailSubmit(event)" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+          <input type="email" required placeholder="Email" class="flex-1 bg-white/5 border border-white/10 rounded-full px-5 py-3 text-white placeholder-white/30 focus:outline-none focus:border-tdi-red/50 transition text-left" dir="ltr">
+          <button type="submit" class="bg-tdi-red hover:bg-red-600 text-white px-6 py-3 rounded-full font-bold transition whitespace-nowrap" data-he="הצטרף" data-en="Join">הצטרף</button>
+        </form>
+        <p id="email-success" class="hidden text-green-400 mt-4 text-sm" data-he="תודה! נוסיף אותך לרשימה." data-en="Thanks! You've been added to the list.">תודה! נוסיף אותך לרשימה.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== COMPATIBLE WITH ========== -->
+  <section class="py-24 bg-tdi-darker">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <span class="text-tdi-red text-sm font-bold tracking-widest uppercase" data-he="תאימות" data-en="Compatibility">תאימות</span>
+        <h2 class="text-3xl sm:text-4xl font-black mt-4" data-he="מתאים להתקנת" data-en="Compatible With">מתאים להתקנת</h2>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-4 stagger">
+        <div class="bg-white/5 rounded-2xl p-6 text-center border border-white/5 hover:border-tdi-red/20 transition">
+          <div class="text-2xl mb-2">🔦</div>
+          <span class="text-sm font-medium" data-he="פנסים" data-en="Flashlights">פנסים</span>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-6 text-center border border-white/5 hover:border-tdi-red/20 transition">
+          <div class="text-2xl mb-2">🎯</div>
+          <span class="text-sm font-medium" data-he="לייזרים" data-en="Lasers">לייזרים</span>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-6 text-center border border-white/5 hover:border-tdi-red/20 transition">
+          <div class="text-2xl mb-2">🌡️</div>
+          <span class="text-sm font-medium" data-he="תרמיות" data-en="Thermal Devices">תרמיות</span>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-6 text-center border border-white/5 hover:border-tdi-red/20 transition">
+          <div class="text-2xl mb-2">🔴</div>
+          <span class="text-sm font-medium" data-he="כוונות השלכה" data-en="Red Dot Sights">כוונות השלכה</span>
+        </div>
+        <div class="bg-white/5 rounded-2xl p-6 text-center border border-white/5 hover:border-tdi-red/20 transition">
+          <div class="text-2xl mb-2">⚙️</div>
+          <span class="text-sm font-medium" data-he="אביזרים טקטיים" data-en="Tactical Accessories">אביזרים טקטיים</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FAQ ========== -->
+  <section id="faq" class="py-24 bg-tdi-carbon">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <span class="text-tdi-red text-sm font-bold tracking-widest uppercase" data-he="שאלות נפוצות" data-en="FAQ">שאלות נפוצות</span>
+        <h2 class="text-3xl sm:text-4xl font-black mt-4" data-he="יש שאלות? יש תשובות." data-en="Got Questions? We Have Answers.">יש שאלות? יש תשובות.</h2>
+      </div>
+
+      <div class="space-y-3 stagger">
+        <!-- FAQ 1 -->
+        <div class="bg-white/5 rounded-2xl border border-white/5 overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-5 text-right">
+            <span class="font-semibold text-sm sm:text-base" data-he="האם ה-CAMEL מתאים לכל מסילת פיקטיני?" data-en="Does the CAMEL fit all Picatinny rails?">האם ה-CAMEL מתאים לכל מסילת פיקטיני?</span>
+            <svg class="w-5 h-5 text-white/40 shrink-0 transition-transform duration-300 faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer px-6 pb-5">
+            <p class="text-white/50 text-sm leading-relaxed" data-he="כן. ה-CAMEL מיועד להתקנה על כל מסילת פיקטיני בתקן MIL-STD-1913. מתאים לנשקי M16/M4 ולכל נשק עם מסילה עליונה בתקן." data-en="Yes. The CAMEL is designed to mount on any Picatinny rail meeting MIL-STD-1913 standard. Compatible with M16/M4 rifles and any weapon with a standard upper rail.">כן. ה-CAMEL מיועד להתקנה על כל מסילת פיקטיני בתקן MIL-STD-1913. מתאים לנשקי M16/M4 ולכל נשק עם מסילה עליונה בתקן.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="bg-white/5 rounded-2xl border border-white/5 overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-5 text-right">
+            <span class="font-semibold text-sm sm:text-base" data-he="מה ההבדל בין ה-CAMEL למערכות הגבהה אחרות?" data-en="What sets CAMEL apart from other riser systems?">מה ההבדל בין ה-CAMEL למערכות הגבהה אחרות?</span>
+            <svg class="w-5 h-5 text-white/40 shrink-0 transition-transform duration-300 faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer px-6 pb-5">
+            <p class="text-white/50 text-sm leading-relaxed" data-he="ה-CAMEL מציע שתי מסילות נפרדות (קדמית ואחורית) שמאפשרות הרכבת אביזרים מרובים בו-זמנית. המבנה הכפול מפנה מקום במסילה הקדמית של הנשק." data-en="The CAMEL offers two separate rails (front and rear) allowing simultaneous mounting of multiple accessories. The dual design frees up space on the weapon's front rail.">ה-CAMEL מציע שתי מסילות נפרדות (קדמית ואחורית) שמאפשרות הרכבת אביזרים מרובים בו-זמנית. המבנה הכפול מפנה מקום במסילה הקדמית של הנשק.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="bg-white/5 rounded-2xl border border-white/5 overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-5 text-right">
+            <span class="font-semibold text-sm sm:text-base" data-he="האם ההתקנה מורכבת?" data-en="Is installation complicated?">האם ההתקנה מורכבת?</span>
+            <svg class="w-5 h-5 text-white/40 shrink-0 transition-transform duration-300 faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer px-6 pb-5">
+            <p class="text-white/50 text-sm leading-relaxed" data-he="לא. ההתקנה פשוטה ומהירה באמצעות מפתח אלן שמגיע בערכה. ניתן להתקין ולהסיר בקלות גם בשטח." data-en="No. Installation is quick and simple using the included Allen key. Can be easily mounted and removed even in the field.">לא. ההתקנה פשוטה ומהירה באמצעות מפתח אלן שמגיע בערכה. ניתן להתקין ולהסיר בקלות גם בשטח.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="bg-white/5 rounded-2xl border border-white/5 overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-5 text-right">
+            <span class="font-semibold text-sm sm:text-base" data-he="מה המשקל של ה-CAMEL?" data-en="How much does the CAMEL weigh?">מה המשקל של ה-CAMEL?</span>
+            <svg class="w-5 h-5 text-white/40 shrink-0 transition-transform duration-300 faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer px-6 pb-5">
+            <p class="text-white/50 text-sm leading-relaxed" data-he="ה-CAMEL עשוי מאלומיניום תעופתי קל משקל. המבנה מספק חוזק מקסימלי תוך שמירה על משקל מינימלי שלא מכביד על הנשק." data-en="The CAMEL is made from lightweight aircraft aluminum. The structure provides maximum strength while maintaining minimal weight that won't burden the weapon.">ה-CAMEL עשוי מאלומיניום תעופתי קל משקל. המבנה מספק חוזק מקסימלי תוך שמירה על משקל מינימלי שלא מכביד על הנשק.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="bg-white/5 rounded-2xl border border-white/5 overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between px-6 py-5 text-right">
+            <span class="font-semibold text-sm sm:text-base" data-he="מה מדיניות המשלוחים?" data-en="What is the shipping policy?">מה מדיניות המשלוחים?</span>
+            <svg class="w-5 h-5 text-white/40 shrink-0 transition-transform duration-300 faq-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer px-6 pb-5">
+            <p class="text-white/50 text-sm leading-relaxed" data-he="בקנייה מעל 500 ש״ח - משלוח חינם לבית. בקנייה מעל 300 ש״ח - משלוח חינם לנקודת איסוף. ניתן גם לאסוף עצמאית." data-en="Orders over 500 NIS get free home delivery. Orders over 300 NIS get free pickup point delivery. Self-pickup is also available.">בקנייה מעל 500 ש״ח - משלוח חינם לבית. בקנייה מעל 300 ש״ח - משלוח חינם לנקודת איסוף. ניתן גם לאסוף עצמאית.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FINAL CTA ========== -->
+  <section class="py-24 bg-tdi-darker">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="bg-gradient-to-r from-tdi-red/20 via-tdi-red/10 to-tdi-red/20 rounded-3xl p-12 lg:p-16 border border-tdi-red/20 reveal relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(230,57,70,0.1),transparent_70%)]"></div>
+        <div class="relative">
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black mb-4" data-he="מוכן לשדרג את הנשק?" data-en="Ready to Upgrade Your Weapon?">מוכן לשדרג את הנשק?</h2>
+          <p class="text-white/50 text-lg mb-8 max-w-2xl mx-auto" data-he="מערכת ה-CAMEL תשנה את חוויית הירי שלך. הזמן עכשיו ותתחיל לירות ב-Heads-Up." data-en="The CAMEL system will transform your shooting experience. Order now and start shooting heads-up.">מערכת ה-CAMEL תשנה את חוויית הירי שלך. הזמן עכשיו ותתחיל לירות ב-Heads-Up.</p>
+          <a href="https://tdiarms.co.il/product/camel/" target="_blank"
+             class="inline-flex items-center gap-3 bg-tdi-red hover:bg-red-600 text-white px-10 py-5 rounded-full text-xl font-black transition cta-pulse group">
+            <span data-he="הזמן עכשיו - &#8362;799" data-en="Order Now - &#8362;799">הזמן עכשיו - &#8362;799</span>
+            <svg class="w-6 h-6 group-hover:translate-x-1 transition rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <p class="text-white/30 text-sm mt-6" data-he="משלוח חינם לבית בקנייה מעל 500 ש״ח" data-en="Free home delivery on orders over 500 NIS">משלוח חינם לבית בקנייה מעל 500 ש״ח</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="bg-tdi-carbon border-t border-white/5 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-2xl font-black">
+          <span class="text-tdi-red">TDI</span><span class="text-white/90">ARMS</span>
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="https://tdiarms.co.il" target="_blank" class="text-white/40 hover:text-white text-sm transition" data-he="אתר TDI Arms" data-en="TDI Arms Website">אתר TDI Arms</a>
+          <a href="https://tdiarms.co.il/product/camel/" target="_blank" class="text-white/40 hover:text-white text-sm transition" data-he="דף המוצר" data-en="Product Page">דף המוצר</a>
+        </div>
+      </div>
+      <div class="border-t border-white/5 mt-8 pt-8">
+        <p class="text-white/20 text-xs text-center" data-he="דף מוצר עצמאי. TDI Arms הוא סימן מסחרי רשום. הרכישה מתבצעת ישירות באתר tdiarms.co.il" data-en="Independent product page. TDI Arms is a registered trademark. Purchase is made directly at tdiarms.co.il">דף מוצר עצמאי. TDI Arms הוא סימן מסחרי רשום. הרכישה מתבצעת ישירות באתר tdiarms.co.il</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== MOBILE STICKY BAR ========== -->
+  <div id="mobile-bar" class="mobile-bar fixed bottom-0 left-0 right-0 z-50 bg-tdi-dark/95 backdrop-blur-xl border-t border-white/10 p-3 sm:hidden">
+    <div class="flex items-center justify-between gap-3">
+      <div>
+        <div class="text-xs text-white/50">CAMEL</div>
+        <div class="text-lg font-black">&#8362;799</div>
+      </div>
+      <a href="https://tdiarms.co.il/product/camel/" target="_blank"
+         class="bg-tdi-red hover:bg-red-600 text-white px-6 py-3 rounded-full font-bold text-sm transition">
+        <span data-he="קנה עכשיו" data-en="Buy Now">קנה עכשיו</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script>
+    // ===== LANGUAGE TOGGLE =====
+    let currentLang = 'he';
+
+    function setLang(lang) {
+      currentLang = lang;
+      const html = document.documentElement;
+      html.lang = lang;
+      html.dir = lang === 'he' ? 'rtl' : 'ltr';
+
+      // Update toggle buttons
+      document.getElementById('btn-he').classList.toggle('active-lang', lang === 'he');
+      document.getElementById('btn-en').classList.toggle('active-lang', lang === 'en');
+      document.getElementById('btn-he').classList.toggle('text-white/50', lang !== 'he');
+      document.getElementById('btn-en').classList.toggle('text-white/50', lang !== 'en');
+
+      // Update all translatable elements
+      document.querySelectorAll('[data-he][data-en]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+    }
+
+    // ===== HERO IMAGE GALLERY =====
+    function changeHeroImage(src, thumb) {
+      const mainImg = document.getElementById('hero-main-img');
+      mainImg.style.opacity = '0';
+      setTimeout(() => {
+        mainImg.src = src;
+        mainImg.style.opacity = '1';
+      }, 200);
+
+      document.querySelectorAll('.thumb-active').forEach(t => t.classList.remove('thumb-active'));
+      if (thumb) thumb.classList.add('thumb-active');
+    }
+
+    // ===== LIGHTBOX =====
+    const galleryImages = ['images/camel-side.png', 'images/camel-front.png', 'images/camel-top.png'];
+    let lightboxIndex = 0;
+
+    function openLightbox(idx) {
+      lightboxIndex = idx;
+      document.getElementById('lightbox-img').src = galleryImages[idx];
+      document.getElementById('lightbox').classList.remove('hidden');
+      document.getElementById('lightbox').classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
+      document.getElementById('lightbox').classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    function navigateLightbox(dir) {
+      lightboxIndex = (lightboxIndex + dir + galleryImages.length) % galleryImages.length;
+      document.getElementById('lightbox-img').src = galleryImages[lightboxIndex];
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') navigateLightbox(document.documentElement.dir === 'rtl' ? 1 : -1);
+      if (e.key === 'ArrowRight') navigateLightbox(document.documentElement.dir === 'rtl' ? -1 : 1);
+    });
+
+    // ===== FAQ ACCORDION =====
+    function toggleFaq(btn) {
+      const answer = btn.nextElementSibling;
+      const icon = btn.querySelector('.faq-icon');
+      const isOpen = answer.classList.contains('open');
+
+      // Close all
+      document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+      document.querySelectorAll('.faq-icon').forEach(i => i.style.transform = '');
+
+      if (!isOpen) {
+        answer.classList.add('open');
+        icon.style.transform = 'rotate(180deg)';
+      }
+    }
+
+    // ===== EMAIL FORM =====
+    const GOOGLE_FORM_URL = ''; // Fill in your Google Form action URL
+    const EMAIL_FIELD_ID = ''; // Fill in your Google Form email field entry ID (e.g., 'entry.123456')
+
+    function handleEmailSubmit(e) {
+      e.preventDefault();
+      const email = e.target.querySelector('input[type="email"]').value;
+
+      if (GOOGLE_FORM_URL && EMAIL_FIELD_ID) {
+        const formData = new FormData();
+        formData.append(EMAIL_FIELD_ID, email);
+        fetch(GOOGLE_FORM_URL, { method: 'POST', body: formData, mode: 'no-cors' });
+      }
+
+      e.target.style.display = 'none';
+      document.getElementById('email-success').classList.remove('hidden');
+    }
+
+    // ===== SCROLL REVEAL =====
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .stagger').forEach(el => {
+      observer.observe(el);
+    });
+
+    // ===== COUNTER ANIMATION =====
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseFloat(el.dataset.target);
+          if (!target) return;
+          const isFloat = target % 1 !== 0;
+          let current = 0;
+          const step = target / 40;
+          const interval = setInterval(() => {
+            current += step;
+            if (current >= target) {
+              current = target;
+              clearInterval(interval);
+            }
+            el.textContent = isFloat ? current.toFixed(1) : Math.round(current);
+          }, 30);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.counter-value[data-target]').forEach(el => {
+      counterObserver.observe(el);
+    });
+
+    // ===== MOBILE STICKY BAR =====
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const bar = document.getElementById('mobile-bar');
+      if (window.scrollY > 600) {
+        bar.classList.add('visible');
+      } else {
+        bar.classList.remove('visible');
+      }
+    });
+
+    // ===== SMOOTH NAV SCROLL =====
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
